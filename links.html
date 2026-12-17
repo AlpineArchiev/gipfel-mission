@@ -12,6 +12,17 @@
 <meta property="og:title" content="Links · ALPINE ARCHIVE.">
 <meta property="og:description" content="Shop, WhatsApp-Kanal, Gipfel-Fahne und Gipfel-Mission von ALPINE ARCHIVE.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23101e33%22/%3E%3Cpath%20d%3D%22M10%2047%2026%2020l8%2013%206-8%2014%2022z%22%20fill%3D%22%23f5f7f9%22/%3E%3C/svg%3E">
+<script>
+  /* Sprache: ?lang=de|en > gespeicherte Wahl > Handysprache (Deutsch -> de, sonst en) */
+  (function () {
+    var l = null;
+    try { var q = new URLSearchParams(location.search).get('lang'); if (q === 'de' || q === 'en') l = q; } catch (e) {}
+    if (!l) { try { var s = localStorage.getItem('aa-lang'); if (s === 'de' || s === 'en') l = s; } catch (e) {} }
+    if (!l) { var n = (navigator.languages && navigator.languages[0]) || navigator.language || 'de'; l = /^de/i.test(n) ? 'de' : 'en'; }
+    document.documentElement.lang = l;
+    document.documentElement.setAttribute('data-lang', l);
+  })();
+</script>
 <style>
   :root {
     --schnee: #f5f7f9;
@@ -28,6 +39,7 @@
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { -webkit-text-size-adjust: 100%; background: var(--schnee); }
+  html:not([data-lang="en"]) .en, html[data-lang="en"] .de { display: none !important; }
   body {
     min-height: 100vh;
     min-height: 100svh;
@@ -35,15 +47,41 @@
     color: var(--schwarz);
     font-family: var(--font);
     -webkit-font-smoothing: antialiased;
-    padding: calc(env(safe-area-inset-top, 0px) + 32px) 16px calc(env(safe-area-inset-bottom, 0px) + 28px);
+    padding: calc(env(safe-area-inset-top, 0px) + 28px) 16px calc(env(safe-area-inset-bottom, 0px) + 28px);
   }
   main { max-width: 440px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
 
-  .marke {
-    text-align: center;
-    font-size: 15px; font-weight: 700; letter-spacing: .14em;
+  header {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 8px;
     margin-bottom: 14px;
   }
+  .marke {
+    grid-column: 2;
+    font-size: 15px; font-weight: 700; letter-spacing: .14em;
+    white-space: nowrap;
+  }
+  .sprache {
+    grid-column: 3; justify-self: end;
+    display: inline-flex;
+    padding: 2px;
+    border: 1px solid var(--linie);
+    border-radius: 999px;
+    background: var(--weiss);
+  }
+  .sprache button {
+    font: inherit; font-size: 11px; font-weight: 700; letter-spacing: .08em;
+    color: var(--fels);
+    background: transparent;
+    border: 0; border-radius: 999px;
+    padding: 5px 8px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .sprache button[aria-pressed="true"] { background: var(--navy); color: var(--schnee); }
+  .sprache button:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
 
   a.card {
     display: grid;
@@ -76,6 +114,7 @@
   .t { font-size: 17px; font-weight: 700; letter-spacing: -.01em; line-height: 1.25; }
   .d { font-size: 14px; font-weight: 400; line-height: 1.45; color: var(--fels); }
   .pfeil { width: 20px; height: 20px; color: var(--fels); display: block; }
+  .nw { white-space: nowrap; }
 
   /* Shop: andersrum farbig */
   a.card.shop { background: var(--navy); border-color: var(--navy); color: var(--schnee); padding-block: 20px; }
@@ -119,9 +158,15 @@
 </head>
 <body>
 <main>
-  <div class="marke">ALPINE ARCHIVE.</div>
+  <header>
+    <div class="marke">ALPINE ARCHIVE.</div>
+    <div class="sprache" role="group" aria-label="Sprache / Language">
+      <button type="button" data-set="de" aria-pressed="true">DE</button>
+      <button type="button" data-set="en" aria-pressed="false">EN</button>
+    </div>
+  </header>
 
-  <a class="card shop" href="https://alpinearchiev.de/">
+  <a class="card shop" href="https://alpinearchiev.de/" data-de="https://alpinearchiev.de/" data-en="https://alpinearchiev.de/en">
     <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></span>
     <span class="txt">
       <span class="t">Shop</span>
@@ -133,18 +178,18 @@
   <a class="card" href="https://whatsapp.com/channel/0029Vb7YEbNFXUuYnWmGUj16">
     <span class="ico wa"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg></span>
     <span class="txt">
-      <span class="tag"><i></i>Nächster Drop</span>
-      <span class="t">WhatsApp-Kanal</span>
-      <span class="d">Ein Oberteil für den Berg. Early Access und Codes zuerst hier – kostenlos, deine Nummer sieht niemand.</span>
+      <span class="tag"><i></i><span class="de">Nächster Drop</span><span class="en" lang="en">Next drop</span></span>
+      <span class="t"><span class="de">WhatsApp-Kanal</span><span class="en" lang="en">WhatsApp channel</span></span>
+      <span class="d"><span class="de">Ein Oberteil für den Berg. Early Access und Codes zuerst hier – kostenlos, deine Nummer sieht niemand.</span><span class="en" lang="en">A top for the mountains. Early access and codes come first here – free, nobody can see your number.</span></span>
     </span>
     <svg class="pfeil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
   </a>
 
-  <a class="card" href="https://alpinearchiev.de/products/gipfel-fahne">
+  <a class="card" href="https://alpinearchiev.de/products/gipfel-fahne" data-de="https://alpinearchiev.de/products/gipfel-fahne" data-en="https://alpinearchiev.de/en/products/gipfel-fahne">
     <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 21V3.5"/><path d="M5.5 4.5h12l-2.5 4 2.5 4h-12"/></svg></span>
     <span class="txt">
-      <span class="t">Gipfel-Fahne · 9,90 €</span>
-      <span class="d">Inklusive Versand. Fahne mit auf den Gipfel, Foto schicken – und du bist im Team.</span>
+      <span class="t"><span class="de">Gipfel-Fahne <span class="nw">· 9,90&nbsp;€</span></span><span class="en" lang="en">Summit Flag <span class="nw">· €9.90</span></span></span>
+      <span class="d"><span class="de">Versandkostenfrei in Deutschland. Fahne mit auf den Gipfel, Foto schicken – und du bist im Team.</span><span class="en" lang="en">Free shipping in Germany. Take it to the summit, send a photo – and you’re on the team.</span></span>
     </span>
     <svg class="pfeil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
   </a>
@@ -152,17 +197,35 @@
   <a class="card" href="https://gipfel.alpinearchiev.de/">
     <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20 9 6l4.6 7.8 2.7-3.8L22 20z"/><path d="m6.7 10.6 2.2 1.4 2.7-1.5"/></svg></span>
     <span class="txt">
-      <span class="t">Gipfel-Mission</span>
-      <span class="d">Ranking, Karte und Gipfelbuch.</span>
+      <span class="t"><span class="de">Gipfel-Mission</span><span class="en" lang="en">Summit Mission</span></span>
+      <span class="d"><span class="de">Ranking, Karte und Gipfelbuch.</span><span class="en" lang="en">Ranking, map and summit log. Page in German.</span></span>
     </span>
     <svg class="pfeil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
   </a>
 
   <footer>
-    <span>@alpinearchiev auf TikTok</span>
-    <a href="https://alpinearchiev.de/policies/legal-notice">Impressum</a>
-    <a href="https://alpinearchiev.de/policies/privacy-policy">Datenschutz</a>
+    <span><span class="de">@alpinearchiev auf TikTok</span><span class="en" lang="en">@alpinearchiev on TikTok</span></span>
+    <a href="https://alpinearchiev.de/policies/legal-notice" data-de="https://alpinearchiev.de/policies/legal-notice" data-en="https://alpinearchiev.de/en/policies/legal-notice"><span class="de">Impressum</span><span class="en" lang="en">Legal notice</span></a>
+    <a href="https://alpinearchiev.de/policies/privacy-policy" data-de="https://alpinearchiev.de/policies/privacy-policy" data-en="https://alpinearchiev.de/en/policies/privacy-policy"><span class="de">Datenschutz</span><span class="en" lang="en">Privacy policy</span></a>
   </footer>
 </main>
+<script>
+  (function () {
+    var root = document.documentElement;
+    function setze(l, merken) {
+      root.lang = l;
+      root.setAttribute('data-lang', l);
+      document.querySelectorAll('a[data-' + l + ']').forEach(function (a) { a.href = a.getAttribute('data-' + l); });
+      document.querySelectorAll('.sprache button').forEach(function (b) {
+        b.setAttribute('aria-pressed', b.getAttribute('data-set') === l ? 'true' : 'false');
+      });
+      if (merken) { try { localStorage.setItem('aa-lang', l); } catch (e) {} }
+    }
+    document.querySelectorAll('.sprache button').forEach(function (b) {
+      b.addEventListener('click', function () { setze(b.getAttribute('data-set'), true); });
+    });
+    setze(root.getAttribute('data-lang') === 'en' ? 'en' : 'de', false);
+  })();
+</script>
 </body>
 </html>
